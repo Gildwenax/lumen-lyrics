@@ -56,7 +56,6 @@ function arrange(lines, duration) {
   return lines;
 }
 
-// L'horloge instrumentale exclut les phrases. Un retour retrouve la même scène.
 function soloTime(lines, ms) {
   const cue=lines[indexAt(lines,ms)];
   if (!cue) return Math.max(0,ms);
@@ -69,7 +68,7 @@ function phraseAt(lines, ms) {
   return line?.text && ms < line.end ? line : null;
 }
 
-// Dernier repère atteint, y compris après un retour en arrière.
+
 function indexAt(lines, ms) {
   let lo = 0, hi = lines.length;
   while (lo < hi) {
@@ -148,7 +147,7 @@ function remember(track, entry) {
   return save('tracks', cache);
 }
 
-// Les surfaces partagent le même maillage. Le sommet calcule les plis en espace 3D.
+
 const surfaceUniforms = `
 precision highp float;
 precision highp int;
@@ -445,7 +444,7 @@ function makeSurfaces(canvas) {
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
         ready=true;
-      } catch { /* Pochette non lisible par WebGL, utiliser les volets CSS. */ }
+      } catch {  }
       return ready;
     },
     palette(colors, seed) {
@@ -508,7 +507,7 @@ function recordPalette(swatches, seed) {
   return { paper, ink, dye, foil };
 }
 
-// Secours local quand l’extracteur ne fournit pas trois tons distincts.
+
 function sampleArtwork(image) {
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=32;
@@ -532,7 +531,7 @@ function sampleArtwork(image) {
   return tones.map(c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''));
 }
 
-// Un seul passage de la pochette. Les six dernières secondes relient deux scènes.
+
 function sceneScore(seconds) {
   function ease(start,end) {
     const x=clamp01((seconds-start)/(end-start));
@@ -645,7 +644,7 @@ function createScene(root) {
   return scene;
 }
 
-// Les animations sont échantillonnées sur l'horloge du lecteur, même en marche arrière.
+
 function createType(stage) {
   const block=stage.querySelector('.lm-line');
   const graphemes = new Intl.Segmenter(undefined, {granularity:'grapheme'});
@@ -680,7 +679,7 @@ function createType(stage) {
     stage.classList.toggle('lm-answer',!!line.chorus && index%2===1);
     const plain=line.text.split(/\s+/);
     const chunks=line.words?.map(w=>w.text) || plain;
-    // Très longs blocs de sous-titres : conserver un coût borné.
+
     const compact=chunks.length>90 || line.text.length>400;
     if(compact) {
       block.textContent=line.text;
@@ -708,7 +707,7 @@ function createType(stage) {
         const w=document.createElement('span');
         w.className='lm-word';
         const text=raw.trim();
-        // Les écritures cursives doivent garder leurs ligatures.
+      
         const joined=/[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Devanagari}\u200d]/u.test(text);
         const pieces=joined ? [text] : Array.from(graphemes.segment(text), g=>g.segment);
         const signature=index*2.399963+words.length*1.713;
@@ -735,7 +734,7 @@ function createType(stage) {
     const duration=Math.max(1,pace*(current.chorus ? 670 : 560));
     const entering=age/duration;
     const leaving=clamp01(1-(length-age)/Math.max(1,pace*390));
-    // Atténuer aussi le soulignement au raccord. En mode calme, éviter une coupe franche.
+    
     const fade=clamp01(Math.min(entering*2.7,(1-leaving)*1.6));
     block.style.opacity=paused ? 1 : calm ? fade : .58+.42*fade;
     const sung=current.words && (paused || (entering>.27 && leaving<.68))?indexAt(current.words,at):-1;
@@ -751,7 +750,7 @@ function createType(stage) {
     block.style.transform='perspective(1200px) translate3d(0,'+(roll*1.4)+'%,0) rotateY('+(roll*3.8)+'deg) rotateZ('+(roll*.72)+'deg)';
     if(current.chorus) stage.style.setProperty('--lm-hit',calm?0:beat);
     const count=Math.max(1,letters.length-1);
-    // Chaque paire sortie/entrée partage une direction et une ligne de pliage.
+   
     for(let i=0;i<letters.length;i++){
       const {letter,phase,row,word}=letters[i];
       const u=i/count;
@@ -799,7 +798,7 @@ function render() {
   return Spicetify.React.createElement(LumenLyrics);
 }
 
-// La position du lecteur reste l'unique horloge des paroles.
+
 function backdropClock() {
   let time, last, speed=1;
   return (position, now, paused, seek) => {
