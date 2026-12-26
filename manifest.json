@@ -1,8 +1,5 @@
 {
-  "name": "Lumen Lyrics",
-  "description": "A lyrics visualizer for Spotify.",
-  "preview": "preview.png",
-  "readme": "README.md",
+  "name": { "en": "Lumen Lyrics", "fr": "Lumen Lyrics" },
   "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4\"/></svg>",
   "active-icon": "<svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4\"/></svg>"
 }
